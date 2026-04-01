@@ -1,42 +1,58 @@
 import React, { useState } from "react";
-import { View, Button, Text, Pressable } from 'react-native'
-import { styles }  from './GenButtonStyles'
+import { View, Text, Pressable, TextInput } from "react-native";
+import { styles } from "./GenButtonStyles";
 
 import { InputPass } from "../InputPass/InputPass";
 import generatePass from "../../services/passwordService";
-import * as Clipboard from 'expo-clipboard';
+import * as Clipboard from "expo-clipboard";
 
-export function GenButton(){
-    const [pass, setPass] = useState('')
+export function GenButton() {
+  const [pass, setPass] = useState("");
+  const [passwordLength, setPasswordLength] = useState("12"); // valor inicial
 
-    function handleGeneratePassword(){
-        let token = generatePass()
-        setPass(token)
+  function handleGeneratePassword() {
+    // converte o valor do input para número
+    const length = parseInt(passwordLength);
+
+    if (isNaN(length) || length <= 0) {
+      setPass("Informe um número válido!");
+      return;
     }
 
-    function handleCopyButton(){
-        Clipboard.setStringAsync(pass)
-    }
+    const token = generatePass(length); // enviar o tamanho desejado
+    setPass(token);
+  }
 
-    return(
-        //<View style={{borderWidth:2, borderColor:'red'}}>
-        <>
-        
-            {/*<Button
-                title="Clique aqui!"
-                onPress={handleGeneratePassword}
-            />*/}
+  function handleCopyButton() {
+    Clipboard.setStringAsync(pass);
+  }
 
-            <InputPass pass={pass}/>
+  return (
+    <View>
+      <Text>Comprimento da senha:</Text>
+      <TextInput
+        style={styles.input}
+        keyboardType="numeric"
+        value={passwordLength}
+        onChangeText={setPasswordLength} // atualiza o estado
+        placeholder="Digite o tamanho da senha"
+      />
 
-            <Pressable style={styles.button} onPress={handleGeneratePassword}>
-                <Text style={styles.texto}>🔐 GERAR SENHA 🔐</Text>
-            </Pressable>
+      <InputPass pass={pass} />
 
-            <Pressable style={styles.button} onPress={handleCopyButton}>
-                <Text style={styles.texto}>🗒️ COPIAR 🗒️</Text>
-            </Pressable>
-        </>
-        //</View>
-    )
+      <Pressable
+        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+        onPress={handleGeneratePassword}
+      >
+        <Text style={styles.texto}>🔐 GERAR SENHA 🔐</Text>
+      </Pressable>
+
+      <Pressable
+        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+        onPress={handleCopyButton}
+      >
+        <Text style={styles.texto}>🗒️ COPIAR 🗒️</Text>
+      </Pressable>
+    </View>
+  );
 }

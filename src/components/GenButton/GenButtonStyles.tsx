@@ -20,5 +20,16 @@ export const styles = StyleSheet.create({
         fontWeight: 'bold',
         letterSpacing: 0.25,
         lineHeight: 21
-    }
+    },
+
+    buttonPressed: {
+    backgroundColor: '#388E3C', 
+},
+input:{
+ color: '#930d0d',
+        fontSize: 16,
+        fontWeight: 'bold',
+        letterSpacing: 0.25,
+        lineHeight: 21
+}
 })
